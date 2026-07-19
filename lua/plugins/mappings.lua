@@ -84,6 +84,12 @@ return {
             function() vim.lsp.buf.hover() end,
             desc = "Hover symbol details",
           },
+          -- unified code-action UI for every language (Telescope + diff preview)
+          ["<Leader>la"] = {
+            function() require("actions-preview").code_actions() end,
+            desc = "LSP code action",
+            cond = "textDocument/codeAction",
+          },
           -- condition for only server with declaration capabilities
           gD = {
             function() vim.lsp.buf.declaration() end,
@@ -94,6 +100,14 @@ return {
             function() require("telescope.builtin").lsp_implementations { reuse_win = true } end,
             desc = "Implementations of current symbol",
             cond = "textDocument/declaration",
+          },
+        },
+        x = {
+          -- same code-action UI over a visual selection
+          ["<Leader>la"] = {
+            function() require("actions-preview").code_actions() end,
+            desc = "LSP code action",
+            cond = "textDocument/codeAction",
           },
         },
       },

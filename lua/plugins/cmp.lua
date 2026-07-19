@@ -1,37 +1,37 @@
 return {
-  {
-    "Exafunction/codeium.nvim",
-    event = { "InsertEnter", "LspAttach" },
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "hrsh7th/nvim-cmp",
-    },
-    config = function() require("codeium").setup {} end,
-  },
-  {
-    "zbirenbaum/copilot-cmp",
-    event = { "InsertEnter", "LspAttach" },
-    opts = function() require("copilot_cmp").setup() end,
-    fix_pairs = true,
-  },
-  {
-    "zbirenbaum/copilot.lua",
-    cmd = "Copilot",
-    event = { "InsertEnter", "LspAttach" },
-    opts = function()
-      return {
-        suggestion = { enabled = false },
-        panel = { enabled = false },
-      }
-    end,
-  },
-  {
-    "tzachar/cmp-tabnine",
-    event = { "InsertEnter", "LspAttach" },
-    build = {
-      "./install.sh",
-    },
-  },
+  --{
+  --  "Exafunction/codeium.nvim",
+  --  event = { "InsertEnter", "LspAttach" },
+  --  dependencies = {
+  --    "nvim-lua/plenary.nvim",
+  --    "hrsh7th/nvim-cmp",
+  --  },
+  --  config = function() require("codeium").setup {} end,
+  --},
+  -- {
+  --   "zbirenbaum/copilot-cmp",
+  --   event = { "InsertEnter", "LspAttach" },
+  --   opts = function() require("copilot_cmp").setup() end,
+  --   fix_pairs = true,
+  -- },
+  -- {
+  --   "zbirenbaum/copilot.lua",
+  --   cmd = "Copilot",
+  --   event = { "InsertEnter", "LspAttach" },
+  --   opts = function()
+  --     return {
+  --       suggestion = { enabled = false },
+  --       panel = { enabled = false },
+  --     }
+  --   end,
+  -- },
+--  {
+--   "tzachar/cmp-tabnine",
+--   event = { "InsertEnter", "LspAttach" },
+--   build = {
+--     "./install.sh",
+--   },
+-- },
   {
     "hrsh7th/nvim-cmp",
     keys = { ":", "/", "?" },
@@ -97,9 +97,6 @@ return {
       end)
 
       opts.sources = cmp.config.sources {
-        { name = "copilot", priority = 1500 },
-        { name = "cmp_tabnine", priority = 1400 },
-        { name = "codeium", priority = 1300 },
         { name = "nvim_lsp", priority = 1000 },
         { name = "emoji", priority = 900 },
         { name = "luasnip", priority = 750 },
