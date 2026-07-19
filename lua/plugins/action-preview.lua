@@ -1,17 +1,17 @@
 return {
   "aznhe21/actions-preview.nvim",
   opts = function()
+    -- cmp-like UX: a small action dropdown anchored at the cursor with the
+    -- diff shown in a side preview window (mirrors nvim-cmp's menu + docs pane).
     return {
       backend = { "telescope", "nui" },
-      telescope = {
+      telescope = require("telescope.themes").get_cursor {
         sorting_strategy = "ascending",
-        layout_strategy = "vertical",
+        layout_strategy = "cursor",
         layout_config = {
-          width = 0.8,
-          height = 0.9,
-          prompt_position = "top",
-          preview_cutoff = 20,
-          preview_height = function(_, _, max_lines) return max_lines - 15 end,
+          width = 0.7,
+          height = 0.5,
+          preview_width = 0.6, -- right-hand diff preview, like cmp's docs window
         },
       },
     }
